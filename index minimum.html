@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare Clinic - Professional Veterinary Services & Pet Healthcare</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen font-sans">
+
+    <!-- Top Announcement Bar with Pet Shop Link -->
+    <div class="bg-emerald-900 text-emerald-100 text-[11px] py-1.5 px-4 flex flex-wrap justify-between items-center gap-2 font-medium">
+        <span>📍 Location: Peshawar, KPK | 🕒 Open Daily: 9:00 AM - 9:00 PM</span>
+        <a href="petshop.html" class="bg-emerald-700 hover:bg-emerald-600 text-white px-3 py-0.5 rounded-lg text-[10px] font-bold transition shadow-xs flex items-center gap-1">
+            🛒 Visit Pet Shop & Pharmacy &rarr;
+        </a>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-xs">
+        <div class="container mx-auto px-4 sm:px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl bg-emerald-100 text-emerald-800 p-2 rounded-xl">🐾</span>
+                <div>
+                    <h1 class="text-base font-extrabold tracking-tight text-slate-900 leading-tight">VetCare Clinic</h1>
+                    <p class="text-[10px] text-emerald-700 font-semibold uppercase tracking-wider">Medical & Consultations</p>
+                </div>
+            </div>
+
+            <nav class="hidden md:flex items-center gap-6 text-xs font-semibold text-slate-600">
+                <a href="#services" class="hover:text-emerald-700 transition">Services</a>
+                <a href="#doctors" class="hover:text-emerald-700 transition">Our Vets</a>
+                <a href="#emergency" class="hover:text-emerald-700 transition">Emergency</a>
+                <a href="#contact" class="hover:text-emerald-700 transition">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-3">
+                <!-- Pet Shop Quick Switch Button -->
+                <a href="petshop.html" class="hidden sm:flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-bold transition shadow-xs">
+                    <span>🛍️</span> Pet Shop
+                </a>
+                <a href="https://wa.me/923330483192?text=Hello,%20I%20would%20like%20to%20book%20an%20appointment%20at%20VetCare%20Clinic." target="_blank" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold transition shadow-xs">
+                    Book Appointment
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 sm:px-6 py-6 flex-grow space-y-10">
+        
+        <!-- Hero Section -->
+        <section class="bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-900 rounded-3xl p-6 sm:p-10 text-white shadow-md relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">🩺</div>
+            <div class="max-w-xl space-y-4 relative z-10 text-center md:text-left">
+                <span class="bg-emerald-700/80 text-emerald-100 text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border border-emerald-600">Professional Veterinary Healthcare</span>
+                <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">Compassionate Medical Care for Your Beloved Pets</h2>
+                <p class="text-xs sm:text-sm text-emerald-100 leading-relaxed">From routine vaccinations and diagnostic checkups to emergency treatments and surgeries, our experienced veterinary team ensures your pets live a healthy, happy life.</p>
+                
+                <div class="pt-2 flex flex-wrap justify-center md:justify-start gap-3">
+                    <a href="https://wa.me/923330483192?text=Hello,%20I%20would%20like%20to%20book%20a%20consultation." target="_blank" class="bg-white text-emerald-900 hover:bg-emerald-50 px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm">
+                        💬 Book via WhatsApp
+                    </a>
+                    <!-- Highlighted Pet Shop Navigation Button inside Hero -->
+                    <a href="petshop.html" class="bg-emerald-700 hover:bg-emerald-600 text-white border border-emerald-500 px-5 py-2.5 rounded-xl text-xs font-bold transition shadow-sm flex items-center gap-1.5">
+                        🛒 Browse Pet Shop & Pharmacy
+                    </a>
+                </div>
+            </div>
+            <div class="w-full md:w-80 h-56 bg-white/10 backdrop-blur-md rounded-2xl border border-white/20 p-4 flex flex-col justify-center text-center relative z-10 shadow-lg">
+                <span class="text-4xl mb-2">🏥</span>
+                <h3 class="font-bold text-sm">Emergency Support Available</h3>
+                <p class="text-[11px] text-emerald-200 mt-1">Need urgent medical assistance or professional consultation in Peshawar?</p>
+                <a href="tel:03330483192" class="mt-4 bg-amber-500 hover:bg-amber-600 text-slate-900 font-extrabold text-xs py-2 rounded-xl transition shadow-xs">
+                    📞 Call 0333-0483192
+                </a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="space-y-6">
+            <div class="text-center max-w-lg mx-auto space-y-1">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Our Medical Services</span>
+                <h3 class="text-xl font-black text-slate-900">Comprehensive Clinical Care</h3>
+                <p class="text-xs text-slate-500">Equipped with modern medical tools to provide absolute safety and recovery.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                    <span class="text-2xl bg-emerald-50 p-3 rounded-xl inline-block">💉</span>
+                    <h4 class="font-bold text-sm text-slate-800">Vaccinations & Preventative</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Protect your dogs and cats from dangerous viral infections with timely shots.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                    <span class="text-2xl bg-emerald-50 p-3 rounded-xl inline-block">🩺</span>
+                    <h4 class="font-bold text-sm text-slate-800">General Consultations</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Thorough physical examinations, health screenings, and expert diet advice.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                    <span class="text-2xl bg-emerald-50 p-3 rounded-xl inline-block">🔬</span>
+                    <h4 class="font-bold text-sm text-slate-800">Diagnostics & Lab Tests</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Accurate blood testing, parasite screening, and rapid diagnostic panels.</p>
+                </div>
+                <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs space-y-3">
+                    <span class="text-2xl bg-emerald-50 p-3 rounded-xl inline-block">🩹</span>
+                    <h4 class="font-bold text-sm text-slate-800">Surgery & Treatments</h4>
+                    <p class="text-xs text-slate-500 leading-relaxed">Safe spaying, neutering, wound management, and post-op recovery care.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cross-Promotion Banner for Pharmacy & Shop -->
+        <section class="bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200/80 rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 shadow-xs">
+            <div class="flex items-center gap-4 text-center sm:text-left">
+                <span class="text-3xl bg-white p-3.5 rounded-2xl shadow-xs border border-emerald-100">🛍️</span>
+                <div>
+                    <h3 class="text-sm font-extrabold text-emerald-950 uppercase tracking-wide">Looking for Pet Food, Medicines, or Accessories?</h3>
+                    <p class="text-xs text-emerald-800 mt-0.5">Explore our online store for imported food, dewormers, toys, and grooming items with home delivery.</p>
+                </div>
+            </div>
+            <a href="petshop.html" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold px-5 py-3 rounded-xl transition shadow-xs whitespace-nowrap">
+                Visit Pet Shop & Pharmacy &rarr;
+            </a>
+        </section>
+
+        <!-- Doctors Section -->
+        <section id="doctors" class="space-y-6">
+            <div class="text-center max-w-lg mx-auto space-y-1">
+                <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md">Expert Team</span>
+                <h3 class="text-xl font-black text-slate-900">Meet Our Veterinarians</h3>
+                <p class="text-xs text-slate-500">Dedicated professionals committed to animal health and recovery.</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-xs space-y-3">
+                    <div class="w-20 h-20 bg-emerald-100 text-emerald-800 font-black text-xl rounded-full flex items-center justify-center mx-auto shadow-inner">
+                        Dr
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">Dr. Senior Veterinarian</h4>
+                        <p class="text-[11px] text-emerald-700 font-semibold">Lead Veterinary Surgeon (Demo)</p>
+                    </div>
+                    <p class="text-xs text-slate-500">Specialized in small animal internal medicine, clinical diagnostics, and surgeries.</p>
+                    <a href="https://wa.me/923330483192?text=Hello,%20I%20want%20to%20consult%20with%20the%20lead%20veterinarian." target="_blank" class="inline-block bg-slate-100 hover:bg-emerald-700 hover:text-white text-slate-700 font-bold text-[11px] px-4 py-2 rounded-xl transition">
+                        Consult via WhatsApp
+                    </a>
+                </div>
+
+                <div class="bg-white rounded-2xl border border-slate-200/80 p-5 text-center shadow-xs space-y-3">
+                    <div class="w-20 h-20 bg-emerald-100 text-emerald-800 font-black text-xl rounded-full flex items-center justify-center mx-auto shadow-inner">
+                        Dr
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-sm text-slate-900">Dr. Associate Veterinarian</h4>
+                        <p class="text-[11px] text-emerald-700 font-semibold">Clinical & Rescue Specialist (Demo)</p>
+                    </div>
+                    <p class="text-xs text-slate-500">Expert in emergency trauma care, infectious disease control, and rescue rehabilitation.</p>
+                    <a href="https://wa.me/923330483192?text=Hello,%20I%20want%20to%20consult%20with%20the%20rescue%20specialist." target="_blank" class="inline-block bg-slate-100 hover:bg-emerald-700 hover:text-white text-slate-700 font-bold text-[11px] px-4 py-2 rounded-xl transition">
+                        Consult via WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-8 px-4 sm:px-6 mt-auto text-xs text-slate-500">
+        <div class="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="space-y-2">
+                <h4 class="font-extrabold text-slate-800 text-sm">VetCare Clinic</h4>
+                <p class="text-[11px] leading-relaxed">Providing professional medical care, checkups, and emergency support for pets and rescues in Peshawar.</p>
+            </div>
+            <div class="space-y-2">
+                <h4 class="font-extrabold text-slate-800 text-sm">Quick Links</h4>
+                <ul class="space-y-1 text-[11px]">
+                    <li><a href="#services" class="hover:underline">Clinical Services</a></li>
+                    <li><a href="#doctors" class="hover:underline">Our Veterinarians</a></li>
+                    <li><a href="petshop.html" class="text-emerald-700 font-semibold hover:underline">🛒 Visit Online Pet Shop & Pharmacy</a></li>
+                </ul>
+            </div>
+            <div class="space-y-2">
+                <h4 class="font-extrabold text-slate-800 text-sm">Contact Information</h4>
+                <p class="text-[11px]">📍 Peshawar, Khyber Pakhtunkhwa, Pakistan</p>
+                <p class="text-[11px]">📞 Phone / WhatsApp: 0333-0483192</p>
+            </div>
+        </div>
+        <div class="border-t border-slate-100 pt-4 text-center text-slate-400 text-[11px]">
+            &copy; 2026 VetCare Clinic. All rights reserved.
+        </div>
+    </footer>
+
+</body>
+</html>

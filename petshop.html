@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VetCare Pharmacy & Pet Store</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scrollbar hiding for smooth sliders */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 flex flex-col min-h-screen font-sans">
+
+    <!-- Top Announcement Bar with Back to Clinic Link -->
+    <div class="bg-emerald-900 text-emerald-100 text-[11px] py-1.5 px-4 flex flex-wrap justify-between items-center gap-2 font-medium">
+        <a href="#" class="hover:underline flex items-center gap-1 text-emerald-200">
+            &larr; Back to VetCare Clinic (Medical & Consultations)
+        </a>
+        <span>🚚 Fast Home Delivery Across Peshawar | 💬 Direct WhatsApp Ordering</span>
+    </div>
+
+    <!-- Header & Navigation (Clean & Compact) -->
+    <header class="bg-gradient-to-r from-emerald-700 to-teal-700 text-white shadow-md sticky top-0 z-50">
+        <div class="container mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap justify-between items-center gap-3">
+            
+            <!-- Logo & Title -->
+            <div class="flex items-center gap-2.5">
+                <span class="text-xl bg-white/10 p-1.5 rounded-lg backdrop-blur-xs">🐾</span>
+                <div>
+                    <h1 class="text-base font-extrabold tracking-tight leading-tight">VetCare Pharmacy</h1>
+                    <p class="text-[10px] text-emerald-200 leading-none">Foods, Meds & Accessories</p>
+                </div>
+            </div>
+
+            <!-- Search Bar + Embedded Action Button -->
+            <div class="flex-grow max-w-md mx-2">
+                <div class="relative flex items-center">
+                    <input type="text" id="search-input" oninput="handleSearch()" placeholder="Search food, medicine, toys..." class="w-full bg-white/10 border border-white/20 text-white placeholder-emerald-200 text-xs rounded-xl px-3.5 py-2 pl-9 pr-20 focus:outline-none focus:bg-white focus:text-slate-800 focus:placeholder-slate-400 transition">
+                    <span class="absolute left-3 text-emerald-200 text-xs">🔍</span>
+                    <button onclick="scrollToProducts()" class="absolute right-1 bg-emerald-800 hover:bg-emerald-900 text-white text-[11px] font-semibold px-2.5 py-1 rounded-lg transition shadow-xs">
+                        Browse All
+                    </button>
+                </div>
+            </div>
+
+            <!-- Cart Trigger Button -->
+            <button onclick="toggleCartModal()" class="bg-emerald-600 hover:bg-emerald-500 border border-emerald-500 px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-xs">
+                🛒 Cart <span id="cart-badge" class="bg-white text-emerald-800 text-[10px] px-1.5 py-0.2 rounded-full font-black">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="container mx-auto px-4 sm:px-6 py-6 flex-grow space-y-8">
+        
+        <!-- Featured Auto-Rotating Carousel Section (Special Highlights: Restocks & Discounts) -->
+        <section class="bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-900 rounded-2xl shadow-md p-6 text-white relative overflow-hidden">
+            <div class="absolute -right-10 -bottom-10 opacity-10 text-9xl">🐾</div>
+            <div class="flex justify-between items-center mb-4 relative z-10">
+                <div>
+                    <span id="carousel-tag" class="bg-rose-500 text-white text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs">🔥 Special Discount</span>
+                    <h2 class="text-lg font-black tracking-tight mt-1">Exclusive Spotlight Deals & Restocks</h2>
+                </div>
+                <div class="flex gap-1.5">
+                    <button onclick="manualCarousel(-1)" class="bg-black/20 hover:bg-black/40 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs transition">&larr;</button>
+                    <button onclick="manualCarousel(1)" class="bg-black/20 hover:bg-black/40 text-white w-7 h-7 rounded-full flex items-center justify-center text-xs transition">&rarr;</button>
+                </div>
+            </div>
+
+            <!-- Carousel Display Card -->
+            <div id="carousel-card" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-xl p-4 flex flex-col sm:flex-row items-center gap-4 relative z-10 transition-all duration-500">
+                <img id="carousel-img" src="" alt="" class="w-full sm:w-32 h-32 object-cover rounded-lg bg-white/20 shadow-sm">
+                <div class="flex-grow text-center sm:text-left">
+                    <span id="carousel-badge" class="text-[10px] uppercase font-bold px-2 py-0.5 rounded-md bg-white/20 text-white"></span>
+                    <h3 id="carousel-title" class="font-bold text-base mt-1"></h3>
+                    <p id="carousel-desc" class="text-xs text-emerald-100 mt-0.5 line-clamp-2"></p>
+                    <div class="mt-3 flex items-center justify-center sm:justify-start gap-4">
+                        <div class="flex items-center gap-2">
+                            <span id="carousel-old-price" class="text-emerald-300/70 line-through text-xs"></span>
+                            <span id="carousel-price" class="font-extrabold text-emerald-300 text-sm"></span>
+                        </div>
+                        <button id="carousel-btn" class="bg-white text-emerald-900 hover:bg-emerald-50 px-3 py-1.5 rounded-lg text-xs font-bold transition shadow-xs">
+                            + Add to Cart
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Medical Assistance Notice Banner -->
+        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xs">
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <span class="text-2xl bg-amber-100 p-2.5 rounded-xl">🩺</span>
+                <div>
+                    <h3 class="text-xs font-extrabold text-amber-900 uppercase tracking-wide">Looking for Medical Assistance or Vet Consultations?</h3>
+                    <p class="text-[11px] text-amber-700 mt-0.5">Need emergency support, clinical checkups, or professional veterinary services instead of shopping?</p>
+                </div>
+            </div>
+            <a href="#" class="bg-amber-800 hover:bg-amber-900 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition shadow-xs whitespace-nowrap">
+                &larr; Return to VetCare Clinic
+            </a>
+        </div>
+
+        <!-- Catalog Layout with Sidebar Cart -->
+        <div id="products-section" class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+            
+            <!-- Product Sections Container -->
+            <div class="lg:col-span-3 space-y-8">
+                
+                <!-- Category Navigation Pills -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar" id="filter-buttons">
+                    <button onclick="filterCategory('all')" class="filter-btn active whitespace-nowrap bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-xs">🌟 All Products</button>
+                    <button onclick="filterCategory('food')" class="filter-btn whitespace-nowrap bg-white text-slate-600 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl hover:bg-slate-100 transition">🥩 Pet Food</button>
+                    <button onclick="filterCategory('medicine')" class="filter-btn whitespace-nowrap bg-white text-slate-600 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl hover:bg-slate-100 transition">💊 Medicines</button>
+                    <button onclick="filterCategory('toy')" class="filter-btn whitespace-nowrap bg-white text-slate-600 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl hover:bg-slate-100 transition">🎾 Toys</button>
+                    <button onclick="filterCategory('accessory')" class="filter-btn whitespace-nowrap bg-white text-slate-600 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl hover:bg-slate-100 transition">🏷️ Accessories</button>
+                </div>
+
+                <!-- Dynamic Sections Rendered Here -->
+                <div id="catalog-sections" class="space-y-10">
+                    <!-- Injected via JavaScript -->
+                </div>
+            </div>
+
+            <!-- Desktop Sticky Order Summary Sidebar -->
+            <div class="hidden lg:block bg-white rounded-2xl shadow-xs border border-slate-200/80 p-5 h-fit sticky top-20 space-y-4">
+                <div>
+                    <h3 class="text-sm font-bold mb-3 text-slate-800 border-b border-slate-100 pb-2.5 flex items-center justify-between">
+                        <span>Order Summary</span>
+                        <span class="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-2 py-0.5 rounded-md">Instant Checkout</span>
+                    </h3>
+                    <div id="desktop-cart-items" class="divide-y divide-slate-100 mb-3 max-h-52 overflow-y-auto">
+                        <p class="text-slate-400 text-xs py-4 text-center">Your cart is empty.</p>
+                    </div>
+                    <div class="border-t border-slate-100 pt-3 mb-4 flex justify-between items-center font-bold text-base">
+                        <span class="text-slate-600 text-xs">Total:</span>
+                        <span id="desktop-cart-total" class="text-emerald-700 text-sm">PKR 0</span>
+                    </div>
+                    <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white py-2.5 rounded-xl font-bold transition flex items-center justify-center gap-2 shadow-xs text-xs">
+                        💬 Order via WhatsApp
+                    </button>
+                </div>
+
+                <!-- Quick Return Navigation Box inside Sidebar -->
+                <div class="border-t border-slate-100 pt-4 text-center">
+                    <p class="text-[11px] text-slate-500 mb-2">Need clinical or medical assistance?</p>
+                    <a href="#" class="block bg-slate-100 hover:bg-slate-200 text-slate-700 py-2 rounded-xl text-xs font-bold transition">
+                        &larr; Back to VetCare Clinic
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Mobile Slide-over Cart Drawer -->
+    <div id="mobile-cart-modal" class="fixed inset-0 bg-slate-900/60 z-50 hidden flex justify-end backdrop-blur-xs transition-opacity">
+        <div class="bg-white w-full max-w-sm h-full p-5 flex flex-col justify-between shadow-2xl">
+            <div>
+                <div class="flex justify-between items-center border-b border-slate-100 pb-3 mb-3">
+                    <h3 class="text-base font-extrabold text-slate-800">Your Cart Summary</h3>
+                    <button onclick="toggleCartModal()" class="text-slate-400 hover:text-slate-600 text-xl font-bold px-1">&times;</button>
+                </div>
+                <div id="mobile-cart-items" class="divide-y divide-slate-100 overflow-y-auto max-h-[50vh]">
+                    <p class="text-slate-400 text-xs py-6 text-center">Your cart is empty.</p>
+                </div>
+            </div>
+            <div class="border-t border-slate-100 pt-3 space-y-3">
+                <div class="flex justify-between items-center font-bold text-base">
+                    <span class="text-slate-600 text-xs">Total:</span>
+                    <span id="mobile-cart-total" class="text-emerald-700 text-sm">PKR 0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white py-3 rounded-xl font-bold transition flex items-center justify-center gap-2 shadow-xs text-xs">
+                    💬 Order via WhatsApp
+                </button>
+                <a href="#" class="block text-center bg-slate-100 hover:bg-slate-200 text-slate-700 py-2.5 rounded-xl text-xs font-bold transition">
+                    &larr; Return to VetCare Clinic
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-400 mt-auto space-y-2">
+        <p>&copy; 2026 VetCare Clinic & Pharmacy. All rights reserved.</p>
+        <p>
+            <a href="#" class="text-emerald-700 font-semibold hover:underline">&larr; Return to VetCare Clinic Main Website</a>
+        </p>
+    </footer>
+
+    <!-- Application Script Engine -->
+    <script>
+        const products = [
+            { id: 1, name: "Royal Canin Adult Cat Food 4kg", category: "food", price: 5200, desc: "Balanced premium nutrition tailored for adult cats.", badge: "bg-emerald-100 text-emerald-800", image: "https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&w=500&q=80" },
+            { id: 2, name: "Reflex Plus Adult Dog Food 3kg", category: "food", price: 3400, desc: "Super premium dry dog food with lamb and rice formula.", badge: "bg-emerald-100 text-emerald-800", image: "https://images.unsplash.com/photo-1568640347023-a616a95bc3bd?auto=format&fit=crop&w=500&q=80" },
+            { id: 3, name: "Broad-Spectrum Dewormer Syrup", category: "medicine", price: 850, desc: "Safe and effective oral suspension for puppies and kittens.", badge: "bg-blue-100 text-blue-800", image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80" },
+            { id: 4, name: "Flea & Tick Spot-On Pipette", category: "medicine", price: 1450, desc: "Topical parasite protection treatment for cats and small dogs.", badge: "bg-blue-100 text-blue-800", image: "https://images.unsplash.com/photo-1628009368231-7bb7cfcb0def?auto=format&fit=crop&w=500&q=80" },
+            { id: 5, name: "Interactive Rubber Chew Bone", category: "toy", price: 1200, desc: "Durable dental bone toy for aggressive chewers.", badge: "bg-amber-100 text-amber-800", image: "https://images.unsplash.com/photo-1535294435445-d7249524ef2e?auto=format&fit=crop&w=500&q=80" },
+            { id: 6, name: "Interactive Feather Teaser Wand", category: "toy", price: 450, desc: "Engaging exercise toy with bells for active indoor cats.", badge: "bg-amber-100 text-amber-800", image: "https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=500&q=80" },
+            { id: 7, name: "Adjustable Nylon Pet Collar & Leash", category: "accessory", price: 950, desc: "Comfortable, heavy-duty walking set for dogs and cats.", badge: "bg-purple-100 text-purple-800", image: "https://images.unsplash.com/photo-1601758228041-f3b2795255f1?auto=format&fit=crop&w=500&q=80" },
+            { id: 8, name: "Orthopedic Plush Pet Bed", category: "accessory", price: 3800, desc: "Soft, cozy, and washable sleeping bed for maximum comfort.", badge: "bg-purple-100 text-purple-800", image: "https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=500&q=80" }
+        ];
+
+        const highlights = [
+            {
+                id: 101,
+                name: "Royal Canin Kitten Formula (Fresh Restock)",
+                category: "food",
+                price: 4800,
+                oldPrice: 5500,
+                desc: "Just restocked! Specially imported batch for growing kittens with high nutritional needs.",
+                badge: "bg-emerald-100 text-emerald-800",
+                tagText: "📦 Fresh Restock",
+                tagColor: "bg-amber-500 text-white",
+                image: "https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 102,
+                name: "Multi-Vitamin Pet Tonic Syrup (Flash Discount)",
+                category: "medicine",
+                price: 650,
+                oldPrice: 950,
+                desc: "Limited-time promotional discount! Boosts immunity and coat shine for recovering rescues.",
+                badge: "bg-blue-100 text-blue-800",
+                tagText: "🔥 Special Discount",
+                tagColor: "bg-rose-500 text-white",
+                image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=500&q=80"
+            },
+            {
+                id: 103,
+                name: "Premium Automatic Cat Water Fountain (New Arrival)",
+                category: "accessory",
+                price: 2900,
+                oldPrice: 3500,
+                desc: "Newly restocked with ultra-silent pump and triple filtration system.",
+                badge: "bg-purple-100 text-purple-800",
+                tagText: "✨ Just Restocked",
+                tagColor: "bg-emerald-600 text-white",
+                image: "https://images.unsplash.com/photo-1541599540903-216a46ca1dc0?auto=format&fit=crop&w=500&q=80"
+            }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('vet_shop_cart')) || [];
+        let currentFilter = 'all';
+        let searchQuery = '';
+        let carouselIndex = 0;
+        let carouselTimer = null;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            updateCartUI();
+            startCarousel();
+        });
+
+        function scrollToProducts() {
+            document.getElementById('products-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function startCarousel() {
+            updateCarouselItem();
+            carouselTimer = setInterval(() => {
+                carouselIndex = (carouselIndex + 1) % highlights.length;
+                updateCarouselItem();
+            }, 4500);
+        }
+
+        function manualCarousel(direction) {
+            clearInterval(carouselTimer);
+            carouselIndex = (carouselIndex + direction + highlights.length) % highlights.length;
+            updateCarouselItem();
+            startCarousel();
+        }
+
+        function updateCarouselItem() {
+            const h = highlights[carouselIndex];
+            document.getElementById('carousel-img').src = h.image;
+            document.getElementById('carousel-title').innerText = h.name;
+            document.getElementById('carousel-desc').innerText = h.desc;
+            document.getElementById('carousel-price').innerText = `PKR ${h.price.toLocaleString()}`;
+            document.getElementById('carousel-old-price').innerText = `PKR ${h.oldPrice.toLocaleString()}`;
+            document.getElementById('carousel-badge').className = `text-[10px] uppercase font-bold px-2 py-0.5 rounded-md ${h.badge}`;
+            document.getElementById('carousel-badge').innerText = h.category;
+            
+            const tagEl = document.getElementById('carousel-tag');
+            tagEl.innerText = h.tagText;
+            tagEl.className = `${h.tagColor} text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full shadow-xs`;
+
+            document.getElementById('carousel-btn').setAttribute('onclick', `addToCartFromHighlight(${h.id})`);
+        }
+
+        function addToCartFromHighlight(id) {
+            const itemObj = highlights.find(h => h.id === id);
+            addToCartGeneric(itemObj);
+        }
+
+        function filterCategory(cat) {
+            currentFilter = cat;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn whitespace-nowrap bg-white text-slate-600 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl hover:bg-slate-100 transition";
+            });
+            event.target.className = "filter-btn whitespace-nowrap bg-emerald-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition shadow-xs";
+            renderCatalog();
+        }
+
+        function handleSearch() {
+            searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const container = document.getElementById('catalog-sections');
+            container.innerHTML = '';
+
+            let filtered = products.filter(p => {
+                let matchesCategory = (currentFilter === 'all' || p.category === currentFilter);
+                let matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.desc.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="bg-white rounded-2xl p-10 text-center text-slate-400 border border-slate-200 text-xs">No matching products found. Try a different search term!</div>';
+                return;
+            }
+
+            const categoriesToDisplay = currentFilter === 'all' ? ['food', 'medicine', 'toy', 'accessory'] : [currentFilter];
+            
+            const categoryTitles = {
+                food: { title: "🥩 Premium Pet Foods", desc: "Healthy nutrition for cats and dogs" },
+                medicine: { title: "💊 Pharmacy & Treatments", desc: "Dewormers, spot-ons, and clinical essentials" },
+                toy: { title: "🎾 Toys & Entertainment", desc: "Keep your pets active and playful" },
+                accessory: { title: "🏷️ Collars, Beds & Accessories", desc: "Comfort and safety gear for daily walks" }
+            };
+
+            categoriesToDisplay.forEach(cat => {
+                let catProducts = filtered.filter(p => p.category === cat);
+                if (catProducts.length === 0) return;
+
+                let sectionHTML = `
+                    <div class="space-y-3">
+                        <div class="border-l-4 border-emerald-600 pl-3">
+                            <h2 class="text-base font-black text-slate-800 tracking-tight">${categoryTitles[cat].title}</h2>
+                            <p class="text-slate-500 text-[11px]">${categoryTitles[cat].desc}</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
+                `;
+
+                catProducts.forEach(product => {
+                    sectionHTML += `
+                        <div class="bg-white rounded-2xl shadow-xs border border-slate-200/80 p-4 flex flex-col justify-between hover:shadow-md hover:border-emerald-200 transition group">
+                            <div>
+                                <div class="relative overflow-hidden rounded-xl mb-3 h-40 bg-slate-100">
+                                    <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                    <span class="absolute top-2.5 left-2.5 text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full font-bold shadow-xs ${product.badge}">${product.category}</span>
+                                </div>
+                                <h3 class="font-bold text-xs text-slate-800 leading-snug">${product.name}</h3>
+                                <p class="text-slate-500 text-[11px] mt-1 leading-relaxed">${product.desc}</p>
+                            </div>
+                            <div class="mt-3 pt-2.5 border-t border-slate-100 flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-emerald-700">PKR ${product.price.toLocaleString()}</span>
+                                <button onclick="addToCart(${product.id})" class="bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-xl text-[11px] font-bold active:scale-95 transition shadow-xs flex items-center gap-1">
+                                    <span>+ Add</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                });
+
+                sectionHTML += `</div></div>`;
+                container.innerHTML += sectionHTML;
+            });
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            addToCartGeneric(product);
+        }
+
+        function addToCartGeneric(itemObj) {
+            const existingItem = cart.find(item => item.id === itemObj.id);
+            if (existingItem) { 
+                existingItem.quantity += 1; 
+            } else { 
+                cart.push({ ...itemObj, quantity: 1 }); 
+            }
+            saveAndRefresh();
+        }
+
+        function changeQty(productId, delta) {
+            const item = cart.find(i => i.id === productId);
+            if (item) {
+                item.quantity += delta;
+                if (item.quantity <= 0) { cart = cart.filter(i => i.id !== productId); }
+            }
+            saveAndRefresh();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(i => i.id !== productId);
+            saveAndRefresh();
+        }
+
+        function saveAndRefresh() {
+            localStorage.setItem('vet_shop_cart', JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const desktopContainer = document.getElementById('desktop-cart-items');
+            const mobileContainer = document.getElementById('mobile-cart-items');
+            const desktopTotal = document.getElementById('desktop-cart-total');
+            const mobileTotal = document.getElementById('mobile-cart-total');
+
+            let totalCount = 0;
+            let totalPrice = 0;
+
+            if (cart.length === 0) {
+                const emptyHTML = '<p class="text-slate-400 text-xs py-4 text-center">Your cart is empty.</p>';
+                desktopContainer.innerHTML = emptyHTML;
+                mobileContainer.innerHTML = emptyHTML;
+                badge.innerText = '0';
+                desktopTotal.innerText = 'PKR 0';
+                mobileTotal.innerText = 'PKR 0';
+                return;
+            }
+
+            let itemsHTML = '';
+            cart.forEach(item => {
+                totalCount += item.quantity;
+                totalPrice += item.price * item.quantity;
+                itemsHTML += `
+                    <div class="py-2.5 flex justify-between items-center text-xs gap-2">
+                        <div class="flex-grow">
+                            <p class="font-semibold text-slate-800 text-[11px] leading-snug">${item.name}</p>
+                            <p class="text-slate-400 text-[10px]">PKR ${item.price.toLocaleString()} x ${item.quantity}</p>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <div class="flex items-center border border-slate-200 rounded-lg bg-slate-50">
+                                <button onclick="changeQty(${item.id}, -1)" class="px-1.5 py-0.2 text-slate-500 hover:bg-slate-200 font-bold">-</button>
+                                <span class="px-1.5 text-[11px] font-bold text-slate-700">${item.quantity}</span>
+                                <button onclick="changeQty(${item.id}, 1)" class="px-1.5 py-0.2 text-slate-500 hover:bg-slate-200 font-bold">+</button>
+                            </div>
+                            <button onclick="removeFromCart(${item.id})" class="text-rose-400 hover:text-rose-600 text-xs font-bold px-1">&times;</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            badge.innerText = totalCount;
+            desktopContainer.innerHTML = itemsHTML;
+            mobileContainer.innerHTML = itemsHTML;
+            desktopTotal.innerText = `PKR ${totalPrice.toLocaleString()}`;
+            mobileTotal.innerText = `PKR ${totalPrice.toLocaleString()}`;
+        }
+
+        function toggleCartModal() {
+            const modal = document.getElementById('mobile-cart-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Please add items to your cart before proceeding to checkout.");
+                return;
+            }
+
+            let message = "Hello, I would like to place an order from VetCare Pharmacy:\n\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                let subtotal = item.price * item.quantity;
+                total += subtotal;
+                message += `• ${item.name} (x${item.quantity}) - PKR ${subtotal.toLocaleString()}\n`;
+            });
+
+            message += `\n*Total Order Amount:* PKR ${total.toLocaleString()}`;
+            message += `\nPlease confirm availability and delivery details.`;
+
+            let encodedMessage = encodeURIComponent(message);
+            let phoneNumber = "923330483192"; 
+            window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Veterinary Care & Boarding</title>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+    /* ==========================================================
+       [SECTION 1: CSS VARIABLES & COLOR PALETTE]
+       ========================================================== */
+    :root {
+        --primary: #0284C7;        /* Professional Ocean Blue */
+        --primary-dark: #0369A1;   /* Darker Blue for Hover States */
+        --secondary: #38BDF8;      /* Soft Light Blue Accent */
+        --accent: #F43F5E;         /* Vibrant Coral/Red for Alerts & Badges */
+
+        --white: #ffffff;
+        --background: #F8FAFC;     /* Clean Off-White Background */
+        --dark: #0F172A;           /* Deep Slate for Headings */
+        --text: #475569;           /* Readable Body Text Color */
+        --border: #E2E8F0;         /* Subtle Border Divider Color */
+
+        --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+        --shadow: 0 10px 25px -5px rgba(2, 132, 199, 0.08), 0 8px 10px -6px rgba(2, 132, 199, 0.08);
+
+        --radius: 12px;
+        --radius-lg: 18px;
+        --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --container: 1200px;
+    }
+
+    /* Dark Mode Palette Overrides */
+    body.dark-mode {
+        --background: #0B0F19;
+        --white: #111827;
+        --dark: #F9FAFB;
+        --text: #9CA3AF;
+        --border: #1F2937;
+    }
+
+    /* ==========================================================
+       [SECTION 2: GLOBAL BASE STYLES & RESETS]
+       ========================================================== */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background: var(--background);
+        color: var(--text);
+        line-height: 1.6;
+        transition: background var(--transition), color var(--transition);
+        overflow-x: hidden;
+    }
+
+    .container {
+        max-width: var(--container);
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    section {
+        padding: 60px 0;
+        position: relative;
+    }
+
+    h1, h2, h3 {
+        color: var(--dark);
+        font-weight: 700;
+        transition: color var(--transition);
+    }
+
+    p {
+        color: var(--text);
+        transition: color var(--transition);
+    }
+
+    a {
+        text-decoration: none;
+        transition: var(--transition);
+    }
+
+    /* ==========================================================
+       [SECTION 3: TOP EMERGENCY & TIMINGS BAR]
+       ========================================================== */
+    .top-bar {
+        background: #0F172A;
+        color: #fff;
+        padding: 8px 20px;
+        font-size: 0.82rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1001;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .top-bar-container {
+        max-width: var(--container);
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .emergency-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 600;
+        color: #FECDD3;
+    }
+
+    .blinking-dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--accent);
+        border-radius: 50%;
+        animation: pulse-blink 1.2s infinite ease-in-out;
+    }
+
+    @keyframes pulse-blink {
+        0% { transform: scale(0.95); opacity: 1; box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.7); }
+        70% { transform: scale(1); opacity: 0.5; box-shadow: 0 0 0 8px rgba(244, 63, 94, 0); }
+        100% { transform: scale(0.95); opacity: 1; box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+
+    .emergency-badge a {
+        color: #F8FAFC;
+        font-weight: 700;
+    }
+
+    .clinic-timings {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #94A3B8;
+    }
+
+    /* ==========================================================
+       [SECTION 4: CLEAN HEADER & NAVIGATION]
+       ========================================================== */
+    header {
+        position: fixed;
+        top: 37px;
+        left: 0;
+        width: 100%;
+        background: rgba(248, 250, 252, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        z-index: 1000;
+        border-bottom: 1px solid var(--border);
+        transition: var(--transition);
+    }
+
+    body.dark-mode header {
+        background: rgba(11, 15, 25, 0.92);
+    }
+
+    .nav-container {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        height: 62px;
+    }
+
+    .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--dark);
+    }
+
+    .logo img {
+        width: 32px;
+        height: 32px;
+        object-fit: contain;
+    }
+
+    .nav-links {
+        display: flex;
+        gap: 14px;
+        list-style: none;
+        align-items: center;
+    }
+
+    .nav-links a {
+        color: var(--text);
+        font-weight: 500;
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: var(--primary);
+    }
+
+    .nav-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .theme-toggle {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(2, 132, 199, 0.1);
+        border: none;
+        color: var(--primary);
+        font-size: 0.85rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: var(--transition);
+    }
+
+    .theme-toggle:hover {
+        background: var(--primary);
+        color: #fff;
+    }
+
+    .menu-btn {
+        display: none;
+        background: none;
+        border: none;
+        font-size: 1.2rem;
+        color: var(--dark);
+        cursor: pointer;
+    }
+
+    /* ==========================================================
+       [SECTION 5: BUTTONS & GENERAL UI COMPONENTS]
+       ========================================================== */
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-weight: 600;
+        cursor: pointer;
+        border: none;
+        transition: var(--transition);
+        font-size: 0.86rem;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: #fff;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    .btn-secondary {
+        background: rgba(255, 255, 255, 0.15);
+        border: 2px solid #fff;
+        color: #fff;
+        backdrop-filter: blur(4px);
+    }
+
+    .btn-secondary:hover {
+        background: #fff;
+        color: var(--dark);
+        transform: translateY(-2px);
+    }
+
+    .section-header {
+        text-align: center;
+        max-width: 650px;
+        margin: 0 auto 35px;
+    }
+
+    .section-tag {
+        display: inline-block;
+        padding: 4px 12px;
+        margin-bottom: 8px;
+        border-radius: 999px;
+        background: rgba(2, 132, 199, 0.1);
+        color: var(--primary);
+        font-size: 0.76rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .section-header h2 {
+        font-size: 2rem;
+        margin-bottom: 8px;
+    }
+
+    /* ==========================================================
+       [SECTION 6: HERO BACKGROUND BANNER]
+       ========================================================== */
+    .hero {
+        position: relative;
+        padding-top: 170px;
+        padding-bottom: 100px;
+        background: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&q=80&w=1920&text=Hero-Clinic-Exterior') no-repeat center center;
+        background-size: cover;
+        text-align: center;
+        color: #fff;
+    }
+
+    .hero::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        /* Lowered the opacity values from (0.88, 0.82) to (0.55, 0.45) */
+        background: linear-gradient(135deg, rgba(15, 23, 42, 0.55), rgba(2, 132, 199, 0.45));
+        z-index: 1;
+    }
+
+    .hero .container {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+    }
+
+    .hero .section-tag {
+        background: rgba(202, 189, 189, 0.15);
+        color: #38BDF8;
+        border: 1px solid rgba(163, 202, 219, 0.3);
+    }
+
+    .hero h1 {
+        font-size: 2.8rem;
+        line-height: 1.2;
+        margin-bottom: 16px;
+        color: #fff;
+    }
+
+    .hero h1 span {
+        color: var(--secondary);
+    }
+
+    .hero p {
+        font-size: 1.05rem;
+        margin-bottom: 28px;
+        color: #E2E8F0;
+        max-width: 680px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    /* ==========================================================
+       [SECTION 7: ABOUT OUR PRACTICE]
+       ========================================================== */
+    .about {
+        background: var(--background);
+    }
+
+    .about-wrapper {
+        max-width: 820px;
+        margin: 0 auto;
+    }
+
+    .about-text-top {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .about-img-box {
+        width: 100%;
+        aspect-ratio: 16/9;
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        background: var(--border);
+    }
+
+    .about-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+    .feature-list {
+        list-style: none;
+        margin-top: 22px;
+        display: flex;
+        justify-content: center;
+        gap: 22px;
+        flex-wrap: wrap;
+    }
+
+    .feature-list li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-weight: 600;
+        font-size: 0.86rem;
+        color: var(--dark);
+    }
+
+    .feature-list li i {
+        color: var(--primary);
+    }
+
+    /* ==========================================================
+       [SECTION 8: MEDICAL SERVICES]
+       ========================================================== */
+    .services {
+        background: var(--white);
+    }
+
+    .services-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .service-card {
+        background: var(--background);
+        padding: 20px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        border: 1px solid var(--border);
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .service-card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow);
+        border-color: rgba(2, 132, 199, 0.3);
+    }
+
+    .service-icon {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        border-radius: 10px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1rem;
+        box-shadow: 0 4px 10px rgba(2, 132, 199, 0.2);
+    }
+
+    .service-content h3 {
+        margin-bottom: 2px;
+        font-size: 1rem;
+    }
+
+    .service-content p {
+        font-size: 0.8rem;
+        line-height: 1.4;
+    }
+
+    /* ==========================================================
+       [SECTION 9 & 10: CAROUSELS (BOARDING & STUD AREA)]
+       ========================================================== */
+    .carousel-section, .stud-carousel-section {
+        background: var(--background);
+    }
+
+    .stud-carousel-section {
+        background: var(--white);
+    }
+
+    .carousel-container {
+        position: relative;
+        max-width: 880px;
+        margin: 0 auto;
+        overflow: hidden;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow);
+        background: var(--white);
+        border: 1px solid var(--border);
+    }
+
+    .carousel-track {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    .carousel-slide {
+        min-width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .carousel-img-box {
+        width: 100%;
+        aspect-ratio: 4/3;
+        background: var(--border);
+        overflow: hidden;
+    }
+
+    .carousel-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+    .carousel-content-box {
+        padding: 25px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .carousel-content-box h3 {
+        font-size: 1.35rem;
+        margin-bottom: 6px;
+    }
+
+    .carousel-meta {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .carousel-content-box p {
+        font-size: 0.86rem;
+        margin-bottom: 12px;
+    }
+
+    .carousel-controls {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        right: 12px;
+        transform: translateY(-50%);
+        pointer-events: none;
+    }
+
+    .carousel-btn {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(15, 23, 42, 0.75);
+        color: #fff;
+        border: none;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        pointer-events: auto;
+        transition: var(--transition);
+        font-size: 0.85rem;
+    }
+
+    .carousel-btn:hover {
+        background: var(--primary);
+    }
+
+    .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 6px;
+        margin-top: 14px;
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--border);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .dot.active {
+        background: var(--primary);
+        width: 20px;
+        border-radius: 4px;
+    }
+
+    /* ==========================================================
+       [SECTION 11: PATIENT GALLERY]
+       ========================================================== */
+    .gallery {
+        background: var(--background);
+    }
+
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        background: var(--white);
+        border: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .gallery-img-wrapper {
+        width: 100%;
+        aspect-ratio: 4/3;
+        overflow: hidden;
+        background: var(--border);
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+
+    .gallery-details {
+        padding: 10px 12px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .gallery-details h4 {
+        font-size: 0.84rem;
+        color: var(--dark);
+        margin-bottom: 2px;
+    }
+
+    .gallery-details p {
+        font-size: 0.72rem;
+        opacity: 0.8;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    /* ==========================================================
+       [SECTION 12: CLIENT TESTIMONIALS]
+       ========================================================== */
+    .testimonials {
+        background: var(--white);
+    }
+
+    .reviews-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+    }
+
+    .review-card {
+        background: var(--background);
+        padding: 20px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border: 1px solid var(--border);
+    }
+
+    .review-stars {
+        color: #F59E0B;
+        margin-bottom: 6px;
+        font-size: 0.8rem;
+    }
+
+    .review-card p {
+        font-style: italic;
+        font-size: 0.84rem;
+        margin-bottom: 12px;
+    }
+
+    .reviewer-info h4 {
+        font-size: 0.88rem;
+        color: var(--dark);
+    }
+
+    .reviewer-info span {
+        font-size: 0.72rem;
+        opacity: 0.7;
+    }
+
+    /* ==========================================================
+       [SECTION 13: BOOK APPOINTMENT & CONTACT FORM]
+       ========================================================== */
+    .contact {
+        background: var(--background);
+    }
+
+    .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+        align-items: stretch;
+    }
+
+    .contact-left-col {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .address-line-card {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        background: var(--white);
+        padding: 14px 16px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+    }
+
+    .address-line-card i {
+        font-size: 1.05rem;
+        color: var(--primary);
+    }
+
+    .address-line-card p {
+        font-size: 0.86rem;
+        font-weight: 500;
+    }
+
+    .map-box {
+        width: 100%;
+        flex-grow: 1;
+        min-height: 220px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+    }
+
+    .map-box iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+    }
+
+    .contact-form {
+        background: var(--white);
+        padding: 22px;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        border: 1px solid var(--border);
+    }
+
+    .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 10px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        width: 100%;
+        padding: 9px 13px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--background);
+        color: var(--dark);
+        font-size: 0.84rem;
+        outline: none;
+        transition: var(--transition);
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+    }
+
+    .form-group textarea {
+        min-height: 55px;
+        resize: vertical;
+    }
+
+    .form-disclaimer {
+        font-size: 0.72rem;
+        text-align: center;
+        margin-top: 8px;
+        opacity: 0.75;
+    }
+
+    /* ==========================================================
+       [SECTION 14: FOOTER]
+       ========================================================== */
+    footer {
+        background: #0F172A;
+        color: #94A3B8;
+        padding: 14px 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .footer-flex {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.8rem;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .footer-left p {
+        color: #94A3B8;
+        margin: 0;
+    }
+
+    .footer-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    .footer-contact-links {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+    }
+
+    .footer-contact-links a {
+        color: #CBD5E1;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .footer-contact-links a:hover {
+        color: var(--primary);
+    }
+
+    .footer-socials {
+        display: flex;
+        gap: 12px;
+    }
+
+    .footer-socials a {
+        color: #94A3B8;
+        font-size: 0.86rem;
+        transition: var(--transition);
+    }
+
+    .footer-socials a:hover {
+        color: var(--primary);
+    }
+
+    /* Scroll to Top Button */
+    #scrollTopBtn {
+        position: fixed;
+        right: 18px;
+        bottom: 18px;
+        width: 38px;
+        height: 38px;
+        border: none;
+        border-radius: 50%;
+        background: var(--primary);
+        color: #fff;
+        font-size: 0.85rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition: all 0.3s ease;
+        z-index: 999;
+    }
+
+    #scrollTopBtn.show {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+    }
+
+    /* ==========================================================
+       [SECTION 15: RESPONSIVE MEDIA QUERIES]
+       ========================================================== */
+    @media (max-width: 992px) {
+        .contact-grid {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        .services-grid,
+        .reviews-grid,
+        .gallery-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .carousel-slide {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .top-bar {
+            font-size: 0.74rem;
+            padding: 6px 10px;
+        }
+        header {
+            top: 52px;
+        }
+        .nav-links {
+            position: fixed;
+            top: 114px;
+            left: -100%;
+            width: 100%;
+            height: calc(100vh - 114px);
+            background: var(--background);
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: 0.35s ease;
+            box-shadow: var(--shadow);
+            gap: 14px;
+        }
+        .nav-links.active {
+            left: 0;
+        }
+        .menu-btn {
+            display: block;
+        }
+        .services-grid,
+        .reviews-grid,
+        .gallery-grid {
+            grid-template-columns: 1fr;
+        }
+        .form-row {
+            grid-template-columns: 1fr;
+            gap: 0;
+        }
+        .footer-flex {
+            flex-direction: column;
+            text-align: center;
+            gap: 8px;
+        }
+        .footer-right {
+            flex-direction: column;
+            gap: 6px;
+        }
+        .hero h1 {
+            font-size: 2.1rem;
+        }
+    }
+    </style>
+</head>
+<body>
+
+    <!-- TOP EMERGENCY & TIMINGS BAR -->
+    <div class="top-bar">
+        <div class="top-bar-container">
+            <div class="emergency-badge">
+                <span class="blinking-dot"></span>
+                <span>Emergency Hotline: <a href="tel:03330483192">0333-0483192</a></span>
+            </div>
+            <div class="clinic-timings">
+                <i class="fa-regular fa-clock"></i>
+                <span>Mon - Sat: 9:00 AM - 9:00 PM</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- CLEAN NAVIGATION BAR -->
+    <header>
+        <div class="container nav-container">
+            <a href="#home" class="logo">
+                <img src="https://img.icons8.com/color/96/pet-commands-collie.png" alt="Clinic Logo">
+                <span>Peshawar Vet Care</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home" class="active">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#boarding">Boarding</a></li>
+                <li><a href="#stud">Stud Area</a></li>
+                <li><a href="#gallery">Patient Gallery</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button id="themeToggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="menu-btn" id="menuBtn" aria-label="Toggle Navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- COMPACT HERO BACKGROUND BANNER -->
+    <section id="home" class="hero">
+        <div class="container">
+            <span class="section-tag">Premier Veterinary Clinic</span>
+            <h1>Compassionate Care & <span>Expert Treatment</span> for Your Pets</h1>
+            <p>Offering advanced veterinary medicine, emergency care, certified bloodline stud services, and safe monitored boarding facilities in Peshawar.</p>
+            <div class="hero-buttons">
+                <a href="#contact" class="btn btn-primary"><i class="fa-solid fa-calendar-check"></i> Book Appointment</a>
+                <a href="#services" class="btn btn-secondary">Explore Services</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT OUR PRACTICE -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="about-wrapper">
+                <div class="about-text-top section-header">
+                    <span class="section-tag">About Our Practice</span>
+                    <h2>Dedicated to Excellence in Animal Health</h2>
+                    <p>We combine advanced veterinary diagnostic tools with a gentle touch to ensure every animal receives premier attention and care.</p>
+                </div>
+                <!-- [IMAGE RELEVANT TO PROJECT]: about-doctor-examining-patient.jpg -->
+                <div class="about-img-box">
+                    <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1200" alt="Doctor examining patient">
+                </div>
+                <ul class="feature-list">
+                    <li><i class="fa-solid fa-circle-check"></i> Licensed Veterinarians</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Secure Pet Boarding</li>
+                    <li><i class="fa-solid fa-circle-check"></i> Monitored Stud Services</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- MEDICAL SERVICES -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Medical Services</span>
+                <h2>Compact Healthcare Solutions</h2>
+                <p>Streamlined medical, surgical, and wellness protocols for pets.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-stethoscope"></i></div>
+                    <div class="service-content">
+                        <h3>General Checkup</h3>
+                        <p>Routine physical diagnostics & screenings.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-syringe"></i></div>
+                    <div class="service-content">
+                        <h3>Vaccination</h3>
+                        <p>Core immunization schedules.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-scissors"></i></div>
+                    <div class="service-content">
+                        <h3>Spaying & Surgery</h3>
+                        <p>Sterilization & soft tissue operations.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-tooth"></i></div>
+                    <div class="service-content">
+                        <h3>Dental Care</h3>
+                        <p>Ultrasonic scaling & oral hygiene.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-flask"></i></div>
+                    <div class="service-content">
+                        <h3>Laboratory</h3>
+                        <p>In-house blood diagnostics.</p>
+                    </div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                    <div class="service-content">
+                        <h3>Emergency</h3>
+                        <p>Prompt critical intervention.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOARDING AREA CAROUSEL -->
+    <section id="boarding" class="carousel-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Luxury Boarding Residents</span>
+                <h2>Current Guests & Care Details</h2>
+                <p>Browse active boarding occupants and tailored monitoring schedules.</p>
+            </div>
+            <div class="carousel-container" id="boardingCarousel">
+                <div class="carousel-track" id="boardingTrack">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <div class="carousel-img-box">
+                            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=800" alt="Boarding dog Max">
+                        </div>
+                        <div class="carousel-content-box">
+                            <div>
+                                <span class="carousel-meta"><i class="fa-solid fa-dog"></i> Canine • Post-Op Recovery</span>
+                                <h3>Max (Golden Retriever)</h3>
+                                <p><strong>Duration:</strong> 5 Days &nbsp;|&nbsp; <strong>Reason:</strong> Post-operative orthopedic care & medicine timing.</p>
+                            </div>
+                            <a href="https://wa.me/923330483192?text=Hello,%20I%20saw%20Max%20in%20Dog%20Boarding%20for%20post-op%20care%20and%20would%20like%20more%20details." target="_blank" class="btn btn-primary" style="width: fit-content; font-size: 0.8rem; padding: 7px 14px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <div class="carousel-img-box">
+                            <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=800" alt="Boarding cat Luna">
+                        </div>
+                        <div class="carousel-content-box">
+                            <div>
+                                <span class="carousel-meta"><i class="fa-solid fa-cat"></i> Feline • Family Out of Town</span>
+                                <h3>Luna (Persian Cat)</h3>
+                                <p><strong>Duration:</strong> 10 Days &nbsp;|&nbsp; <strong>Reason:</strong> Family vacation trip.</p>
+                            </div>
+                            <a href="https://wa.me/923330483192?text=Hello,%20I%20saw%20Luna%20in%20Cat%20Boarding%20and%20would%20like%20to%20know%20more." target="_blank" class="btn btn-primary" style="width: fit-content; font-size: 0.8rem; padding: 7px 14px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="boardPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn" id="boardNext"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="carousel-dots" id="boardingDots">
+                <span class="dot active" data-slide="0"></span>
+                <span class="dot" data-slide="1"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUD AREA (REPRODUCTIVE SERVICES) -->
+    <section id="stud" class="stud-carousel-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Reproductive Stud Area</span>
+                <h2>Professional Bloodline Management</h2>
+                <p>Certified health-screened studs with veterinary reproductive monitoring.</p>
+            </div>
+            <div class="carousel-container" id="studCarousel">
+                <div class="carousel-track" id="studTrack">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <div class="carousel-img-box">
+                            <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=800" alt="Canine Stud Thor">
+                        </div>
+                        <div class="carousel-content-box">
+                            <div>
+                                <span class="carousel-meta"><i class="fa-solid fa-dna"></i> Canine Reproductive Service</span>
+                                <h3>Champion Thor (German Shepherd)</h3>
+                                <p><strong>Breed:</strong> Purebred Working Line &nbsp;|&nbsp; <strong>Clearance:</strong> OFA Certified, Brucellosis Negative.</p>
+                            </div>
+                            <a href="https://wa.me/923330483192?text=Hello,%20I%20would%20like%20to%20know%20more%20about%20Canine%20Stud%20services." target="_blank" class="btn btn-primary" style="width: fit-content; font-size: 0.8rem; padding: 7px 14px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn" id="studPrev"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="carousel-btn" id="studNext"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+            <div class="carousel-dots" id="studDots">
+                <span class="dot active" data-slide="0"></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATIENT GALLERY -->
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Patient Gallery & Case Log</span>
+                <h2>Recent Successful Treatments</h2>
+                <p>Latest patient recoveries handled at our medical facility.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=600" alt="Patient Bruno">
+                    </div>
+                    <div class="gallery-details">
+                        <h4>Bruno (Canine Soft Tissue)</h4>
+                        <p><strong>Action:</strong> Debridement</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=600" alt="Patient Mimi">
+                    </div>
+                    <div class="gallery-details">
+                        <h4>Mimi (Feline Dental)</h4>
+                        <p><strong>Action:</strong> Scaling</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1537151625747-768eb6cf92b2?auto=format&fit=crop&q=80&w=600" alt="Patient Cooper">
+                    </div>
+                    <div class="gallery-details">
+                        <h4>Cooper (Puppy Wellness)</h4>
+                        <p><strong>Action:</strong> Vaccination</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&q=80&w=600" alt="Patient Cleo">
+                    </div>
+                    <div class="gallery-details">
+                        <h4>Cleo (Sterilization)</h4>
+                        <p><strong>Action:</strong> Spay</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2>Trusted by Pet Parents</h2>
+                <p>Genuine feedback from our valued clients.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p>"Outstanding experience! I boarded my cat here for two weeks, and she came back happy."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <h4>Ahmed Khan</h4>
+                        <span>Verified Boarding Client</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p>"The stud service and veterinary guidance were top-tier. Extremely professional staff."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <h4>Usman Malik</h4>
+                        <span>Verified Breeder Client</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                        <p>"The veterinarian was incredibly skilled during my dog's emergency surgery."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <h4>Dr. Tariq</h4>
+                        <span>Verified Medical Client</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK APPOINTMENT & CONTACT SECTION -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Schedule Your Visit</span>
+                <h2>Direct WhatsApp Booking Form</h2>
+                <p>Fill out the fields below to transmit your appointment details instantly.</p>
+            </div>
+
+            <div class="contact-grid">
+                <div class="contact-left-col">
+                    <div class="address-line-card">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <p>University Road, Peshawar, KPK, Pakistan</p>
+                    </div>
+                    <div class="map-box">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.5!2d71.5!3d34.02!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMzTCsDAxJzEyLjAiTiA3McKwMzAnMDAuMCJF!5e0!3m2!1sen!2s!4v1650000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <form class="contact-form" id="whatsappBookingForm">
+                    <div class="form-row">
+                        <div class="form-group"><input type="text" id="ownerName" placeholder="Owner Name *" required></div>
+                        <div class="form-group"><input type="tel" id="phoneNumber" placeholder="Phone Number *" required></div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><input type="text" id="petName" placeholder="Pet Name *" required></div>
+                        <div class="form-group">
+                            <select id="petType" required>
+                                <option value="" disabled selected>Pet Type *</option>
+                                <option value="Cat">Cat</option>
+                                <option value="Dog">Dog</option>
+                                <option value="Bird">Bird</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <select id="requiredService" required>
+                            <option value="" disabled selected>Select Service / Inquiry *</option>
+                            <option value="General Checkup">General Checkup</option>
+                            <option value="Vaccination">Vaccination</option>
+                            <option value="Spaying / Surgery">Spaying / Surgery</option>
+                            <option value="Dental Care">Dental Care</option>
+                            <option value="Emergency Care">Emergency Care</option>
+                            <option value="Pet Boarding Inquiry">Pet Boarding Inquiry</option>
+                            <option value="Stud Service Inquiry">Stud Service Inquiry</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group"><input type="date" id="preferredDate" required></div>
+                        <div class="form-group"><input type="time" id="preferredTime" required></div>
+                    </div>
+                    <div class="form-group">
+                        <textarea id="additionalNotes" placeholder="Additional Notes / Symptoms"></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                        <i class="fa-brands fa-whatsapp"></i> Book via WhatsApp
+                    </button>
+                    <p class="form-disclaimer">Opens WhatsApp with pre-formatted message payload.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-flex">
+            <div class="footer-left">
+                <p>&copy; 2026 Peshawar Vet Care. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-contact-links">
+                    <a href="tel:03330483192"><i class="fa-solid fa-phone"></i> 0333-0483192</a>
+                    <a href="https://wa.me/923330483192" target="_blank"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                </div>
+                <div class="footer-socials">
+                    <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scrollTopBtn" aria-label="Scroll to Top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const clinicData = {
+            phone: '923330483192'
+        };
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-xmark');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        // Dark Mode Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = themeToggle.querySelector('i');
+
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.className = 'fa-solid fa-sun';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            themeIcon.className = isDark ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+        });
+
+        // Carousel Logic Function
+        function setupCarousel(trackId, prevBtnId, nextBtnId, dotsContainerId) {
+            const track = document.getElementById(trackId);
+            if (!track) return;
+            const slides = track.querySelectorAll('.carousel-slide');
+            const prevBtn = document.getElementById(prevBtnId);
+            const nextBtn = document.getElementById(nextBtnId);
+            const dots = document.querySelectorAll(`#${dotsContainerId} .dot`);
+            let currentIndex = 0;
+            const totalSlides = slides.length;
+
+            function updateCarousel(index) {
+                track.style.transform = `translateX(-${index * 100}%)`;
+                dots.forEach((dot, idx) => dot.classList.toggle('active', idx === index));
+            }
+
+            if (nextBtn) nextBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateCarousel(currentIndex);
+            });
+
+            if (prevBtn) prevBtn.addEventListener('click', () => {
+                currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+                updateCarousel(currentIndex);
+            });
+
+            dots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    currentIndex = parseInt(dot.getAttribute('data-slide'));
+                    updateCarousel(currentIndex);
+                });
+            });
+
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % totalSlides;
+                updateCarousel(currentIndex);
+            }, 6000);
+        }
+
+        setupCarousel('boardingTrack', 'boardPrev', 'boardNext', 'boardingDots');
+        setupCarousel('studTrack', 'studPrev', 'studNext', 'studDots');
+
+        // Scroll to Top Button
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            scrollTopBtn.classList.toggle('show', window.scrollY > 300);
+        });
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // WhatsApp Booking Form Trigger
+        document.getElementById('whatsappBookingForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const owner = document.getElementById('ownerName').value;
+            const phone = document.getElementById('phoneNumber').value;
+            const pet = document.getElementById('petName').value;
+            const type = document.getElementById('petType').value;
+            const service = document.getElementById('requiredService').value;
+            const date = document.getElementById('preferredDate').value;
+            const time = document.getElementById('preferredTime').value;
+            const notes = document.getElementById('additionalNotes').value || 'N/A';
+
+            const msg = `Hello Peshawar Vet Care, I want to book an appointment.%0A%0A` +
+                        `*Owner Name:* ${owner}%0A` +
+                        `*Phone:* ${phone}%0A` +
+                        `*Pet Name:* ${pet}%0A` +
+                        `*Type:* ${type}%0A` +
+                        `*Service:* ${service}%0A` +
+                        `*Date:* ${date}%0A` +
+                        `*Time:* ${time}%0A` +
+                        `*Notes:* ${notes}`;
+
+            window.open(`https://wa.me/${clinicData.phone}?text=${msg}`, '_blank');
+        });
+    </script>
+</body>
+</html>

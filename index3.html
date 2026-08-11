@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peshawar Vet Care, Boarding & Pet Shop</title>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Plus Jakarta Sans & Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;          /* Vibrant Royal Indigo */
+            --primary-dark: #4338ca;
+            --secondary: #0ea5e9;        /* Bright Sky Cyan */
+            --accent: #dc2626;           /* Striking Red for Emergencies */
+            --bg-light: #fdfcff;         
+            --bg-dark: #09090b;          
+            --text-light: #18181b;
+            --text-dark: #f4f4f5;
+            --card-light: #ffffff;
+            --card-dark: #121217;
+            --border-light: #e4e4e7;
+            --border-dark: #27272a;
+            --shadow-subtle: 0 10px 30px -5px rgba(79, 70, 229, 0.08);
+            --transition: all 0.3s ease-in-out;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.01em;
+            text-align: center;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-light);
+            transition: var(--transition);
+            line-height: 1.7;
+            text-align: center;
+        }
+
+        body.dark-mode {
+            background-color: var(--bg-dark);
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* EMERGENCY TOP BAR (Ultra-slim, Red for Emergency) */
+        .top-emergency-bar {
+            background: linear-gradient(90deg, #dc2626, #ef4444);
+            color: #ffffff;
+            padding: 5px 24px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+            letter-spacing: 0.4px;
+            box-shadow: 0 2px 10px rgba(220, 38, 38, 0.25);
+            z-index: 1001;
+            position: relative;
+        }
+
+        .top-emergency-bar a {
+            color: #ffffff;
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        /* HEADER & NAVBAR */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(253, 252, 255, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        body.dark-mode header {
+            background: rgba(9, 9, 11, 0.9);
+            border-bottom: 1px solid var(--border-dark);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .logo-icon-box {
+            width: 34px;
+            height: 34px;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 0.9rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            font-weight: 500;
+            font-size: 0.85rem;
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            opacity: 1;
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .theme-toggle, .menu-btn {
+            background: none;
+            border: 1px solid var(--border-light);
+            color: inherit;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .theme-toggle, body.dark-mode .menu-btn {
+            border-color: var(--border-dark);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .theme-toggle:hover, .menu-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .menu-btn {
+            display: none;
+        }
+
+        /* HERO SECTION (Clear background with light opaque overlay) */
+        .hero {
+            position: relative;
+            min-height: 82vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 80px 24px;
+            background: url('https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&q=80&w=1600') no-repeat center center/cover;
+            text-align: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 15, 0.45); /* Soft opaque layer, background fully visible */
+            backdrop-filter: blur(1px);
+            z-index: 1;
+        }
+
+        body:not(.dark-mode) .hero::before {
+            background: rgba(255, 255, 255, 0.55); /* Delicate bright translucent overlay for light mode */
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 760px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+            display: inline-block;
+            background: rgba(79, 70, 229, 0.12);
+            padding: 5px 14px;
+            border-radius: 20px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.2rem;
+            line-height: 1.18;
+            margin-bottom: 18px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        body:not(.dark-mode) .hero-content h1 {
+            color: #111827;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.05rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.6;
+            max-width: 640px;
+            margin-left: auto;
+            margin-right: auto;
+            text-align: center;
+        }
+
+        body:not(.dark-mode) .hero-content p {
+            color: #1f2937;
+            opacity: 1;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 0.88rem;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.35);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-light);
+            color: inherit;
+        }
+
+        body.dark-mode .btn-outline {
+            border-color: var(--border-dark);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(79, 70, 229, 0.04);
+        }
+
+        /* SECTION COMMON */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .section-header p {
+            opacity: 0.75;
+            font-size: 0.95rem;
+            text-align: center;
+        }
+
+        /* GRIDS & CARDS (Centered, Neat, Compact) */
+        .shop-grid, .grid-section-container, .gallery-grid, .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            text-align: left;
+        }
+
+        .product-card, .delicate-card, .gallery-item, .review-card, .address-line-card, .contact-form {
+            background: var(--card-light);
+            border: 1px solid var(--border-light);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: var(--transition);
+            box-shadow: var(--shadow-subtle);
+            text-align: left;
+        }
+
+        body.dark-mode .product-card, 
+        body.dark-mode .delicate-card, 
+        body.dark-mode .gallery-item, 
+        body.dark-mode .review-card,
+        body.dark-mode .address-line-card,
+        body.dark-mode .contact-form {
+            background: var(--card-dark);
+            border-color: var(--border-dark);
+            box-shadow: none;
+        }
+
+        .product-card:hover, .delicate-card:hover, .gallery-item:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+            box-shadow: 0 12px 25px rgba(79, 70, 229, 0.1);
+        }
+
+        .product-img-wrapper, .delicate-img-box, .gallery-img-wrapper {
+            height: 200px;
+            width: 100%;
+            overflow: hidden;
+            background: #f1f0fb;
+        }
+
+        body.dark-mode .product-img-wrapper, 
+        body.dark-mode .delicate-img-box, 
+        body.dark-mode .gallery-img-wrapper {
+            background: #18181f;
+        }
+
+        .product-img-wrapper img, .delicate-img-box img, .gallery-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .product-card:hover img, .delicate-card:hover img, .gallery-item:hover img {
+            transform: scale(1.04);
+        }
+
+        .product-body, .delicate-content, .gallery-details, .review-card {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: space-between;
+        }
+
+        .product-category, .delicate-meta {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 6px;
+            text-align: left;
+        }
+
+        .product-title, .delicate-content h3, .gallery-details h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            font-family: 'Playfair Display', serif;
+            text-align: left;
+        }
+
+        .product-price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .product-price {
+            font-size: 1.05rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .delicate-content p, .gallery-details p, .review-card p {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-bottom: 16px;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        /* REVIEWS */
+        .review-stars {
+            color: #f59e0b;
+            margin-bottom: 10px;
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+            text-align: left;
+        }
+
+        .review-card p {
+            font-style: italic;
+        }
+
+        .reviewer-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-align: left;
+            margin-bottom: 2px;
+        }
+
+        .reviewer-info span {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            text-align: left;
+            display: block;
+        }
+
+        /* CONTACT & APPOINTMENT (No Hotline) */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 24px;
+            align-items: start;
+            text-align: left;
+        }
+
+        .contact-left-col {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .address-line-card {
+            padding: 18px 20px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .address-icon-box {
+            width: 38px;
+            height: 38px;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 0.95rem;
+            flex-shrink: 0;
+        }
+
+        .address-line-card p {
+            font-size: 0.88rem;
+            text-align: left;
+            opacity: 0.85;
+        }
+
+        .map-box {
+            width: 100%;
+            height: 230px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-subtle);
+        }
+
+        body.dark-mode .map-box {
+            border-color: var(--border-dark);
+        }
+
+        .map-box iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .contact-form {
+            padding: 30px;
+            border-radius: 16px;
+        }
+
+        .contact-form h3 {
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+            font-weight: 700;
+            text-align: left;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 12px;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 11px 14px;
+            background: transparent;
+            border: 1px solid var(--border-light);
+            border-radius: 8px;
+            color: inherit;
+            font-size: 0.88rem;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .form-group input, 
+        body.dark-mode .form-group select, 
+        body.dark-mode .form-group textarea {
+            border-color: var(--border-dark);
+            background: rgba(255,255,255,0.02);
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            height: 95px;
+        }
+
+        .form-disclaimer {
+            font-size: 0.75rem;
+            opacity: 0.6;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        /* ULTRA-SLIM FOOTER */
+        footer {
+            border-top: 1px solid var(--border-light);
+            padding: 14px 0;
+            background: var(--card-light);
+        }
+
+        body.dark-mode footer {
+            border-top: 1px solid var(--border-dark);
+            background: var(--card-dark);
+        }
+
+        .footer-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .footer-left p {
+            font-size: 0.78rem;
+            opacity: 0.7;
+            text-align: left;
+        }
+
+        .footer-right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 6px;
+        }
+
+        .footer-socials a {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            background: rgba(79, 70, 229, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: 0.8rem;
+        }
+
+        .footer-socials a:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* SCROLL TOP BTN */
+        #scrollTopBtn {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 38px;
+            height: 38px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+
+        #scrollTopBtn.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        #scrollTopBtn:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* RESPONSIVE DESIGN */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.4rem;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            .nav-links {
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background: var(--card-light);
+                flex-direction: column;
+                padding: 20px;
+                border-bottom: 1px solid var(--border-light);
+                transform: translateY(-120%);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+                box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+                text-align: center;
+            }
+            body.dark-mode .nav-links {
+                background: var(--card-dark);
+                border-color: var(--border-dark);
+            }
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+            .menu-btn {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- EMERGENCY TOP BAR (Red Indicator) -->
+    <div class="top-emergency-bar">
+        <span><i class="fa-solid fa-triangle-exclamation"></i> Emergency Hotline:</span>
+        <a href="tel:03330483192">0333-0483192</a>
+    </div>
+
+    <!-- HEADER & NAVBAR -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon-box">
+                    <i class="fa-solid fa-paw"></i>
+                </div>
+                Peshawar Vet & Care
+            </a>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#shop">Pet Shop</a></li>
+                <li><a href="#boarding">Boarding</a></li>
+                <li><a href="#stud">Stud Services</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle Theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+                <button class="menu-btn" id="menuBtn" aria-label="Open Menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="hero">
+        <div class="hero-content">
+            <span class="section-tag">Elite Veterinary Clinic & Sanctuary</span>
+            <h1>Delicate Care & Professional Healing for Your <span>Beloved Pets</span></h1>
+            <p>Your premier destination in Peshawar for elite veterinary practice, luxury climate-controlled pet boarding, certified bloodlines, and instant WhatsApp consultations.</p>
+            <div class="hero-btns">
+                <a href="#shop" class="btn btn-primary"><i class="fa-solid fa-store"></i> Explore Pet Shop</a>
+                <a href="#contact" class="btn btn-outline"><i class="fa-solid fa-calendar-check"></i> Book Consultation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- PET SHOP SECTION -->
+    <section id="shop" class="shop">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Online Store</span>
+                <h2>Premium Nutrition & Supplies</h2>
+                <p>High-grade food, hygiene essentials, and safe toys with seamless ordering via WhatsApp.</p>
+            </div>
+            <div class="shop-grid">
+                <!-- Product 1 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1589924691995-400dc9ecc119?auto=format&fit=crop&q=80&w=600" alt="Royal Canin Cat Food" class="product-img">
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <span class="product-category">Feline Nutrition</span>
+                            <h3 class="product-title">Royal Canin Persian Adult (2kg)</h3>
+                            <div class="product-price-row">
+                                <span class="product-price">PKR 6,500</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20would%20like%20to%20order%20Royal%20Canin%20Persian%20Adult%20(2kg)." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 10px;"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Product 2 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1535930891776-0c2dfb7fda1a?auto=format&fit=crop&q=80&w=600" alt="Dog Chew Toy" class="product-img">
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <span class="product-category">Dog Accessories</span>
+                            <h3 class="product-title">Interactive Rubber Chew Toy</h3>
+                            <div class="product-price-row">
+                                <span class="product-price">PKR 1,800</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20would%20like%20to%20order%20the%20Interactive%20Rubber%20Chew%20Toy." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 10px;"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Product 3 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1583337130417-3346a1be7dee?auto=format&fit=crop&q=80&w=600" alt="Cat Litter" class="product-img">
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <span class="product-category">Feline Hygiene</span>
+                            <h3 class="product-title">Bentonite Clumping Cat Litter (10L)</h3>
+                            <div class="product-price-row">
+                                <span class="product-price">PKR 2,400</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20would%20like%20to%20order%20Bentonite%20Clumping%20Cat%20Litter%20(10L)." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 10px;"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Product 4 -->
+                <div class="product-card">
+                    <div class="product-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1608474846461-0bc36ec6268c?auto=format&fit=crop&q=80&w=600" alt="Grooming Brush" class="product-img">
+                    </div>
+                    <div class="product-body">
+                        <div>
+                            <span class="product-category">Grooming Tool</span>
+                            <h3 class="product-title">Self-Cleaning Slicker Brush</h3>
+                            <div class="product-price-row">
+                                <span class="product-price">PKR 1,200</span>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20would%20like%20to%20order%20the%20Self-Cleaning%20Slicker%20Brush." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 10px;"><i class="fa-brands fa-whatsapp"></i> Order via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PET BOARDING SECTION (4 Detailed Cards) -->
+    <section id="boarding" style="background: rgba(79, 70, 229, 0.02); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Luxury Boarding</span>
+                <h2>Safe & Climate-Controlled Stays</h2>
+                <p>Professional supervision, customized diet routines, and daily media updates while you're away.</p>
+            </div>
+            <div class="grid-section-container">
+                <!-- Boarding Card 1 -->
+                <div class="delicate-card">
+                    <div class="delicate-img-box">
+                        <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?auto=format&fit=crop&q=80&w=600" alt="Canine Suite">
+                    </div>
+                    <div class="delicate-content">
+                        <div>
+                            <span class="delicate-meta"><i class="fa-solid fa-shield-dog"></i> Canine • Private Suite</span>
+                            <h3>Deluxe Dog Suite</h3>
+                            <p>Individual climate-controlled rooms with orthopedic bedding and twice-daily structured exercise schedules.</p>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20am%20interested%20in%20Deluxe%20Dog%20Suite%20boarding." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Boarding Card 2 -->
+                <div class="delicate-card">
+                    <div class="delicate-img-box">
+                        <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?auto=format&fit=crop&q=80&w=600" alt="Feline Sanctuary">
+                    </div>
+                    <div class="delicate-content">
+                        <div>
+                            <span class="delicate-meta"><i class="fa-solid fa-cat"></i> Feline • Quiet Ward</span>
+                            <h3>Quiet Cat Sanctuary</h3>
+                            <p>Stress-free isolated enclosures away from canine noise, featuring vertical climbing spaces and natural window views.</p>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20am%20interested%20in%20Quiet%20Cat%20Sanctuary%20boarding." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Boarding Card 3 -->
+                <div class="delicate-card">
+                    <div class="delicate-img-box">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=600" alt="Medical Boarding">
+                    </div>
+                    <div class="delicate-content">
+                        <div>
+                            <span class="delicate-meta"><i class="fa-solid fa-kit-medical"></i> Medical • Special Care</span>
+                            <h3>Post-Op Recovery Ward</h3>
+                            <p>Under-observation monitoring by veterinary technicians with precise medication administration schedules.</p>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20am%20interested%20in%20Post-Op%20Recovery%20board." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Boarding Card 4 -->
+                <div class="delicate-card">
+                    <div class="delicate-img-box">
+                        <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&q=80&w=600" alt="VIP Boarding">
+                    </div>
+                    <div class="delicate-content">
+                        <div>
+                            <span class="delicate-meta"><i class="fa-solid fa-crown"></i> VIP • Extra Care</span>
+                            <h3>VIP Extended Stay</h3>
+                            <p>Customized gourmet meal options, premium daily brushing sessions, and twice-daily high-definition photo updates.</p>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20am%20interested%20in%20VIP%20Extended%20Stay." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STUD SERVICES SECTION (4 Detailed Cards) -->
+    <section id="stud">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Certified Bloodline Studs</span>
+                <h2>Elite Breeding & Sire Profiles</h2>
+                <p>Health-certified, premier bloodline studs available for structured, healthy breeding programs.</p>
+            </div>
+            <div class="grid-section-container">
+                <!-- Stud Card 1 -->
+                <div class="delicate-card">
+                    <div class="delicate-img-box">
+                        <img src="https://images.unsplash.com/photo-1583511655857-d19b40a7a54e?auto=format&fit=crop&q=80&w=600" alt="German Shepherd Sire">
+                    </div>
+                    <div class="delicate-content">
+                        <div>
+                            <span class="delicate-meta"><i class="fa-solid fa-shield-dog"></i> Certified Sire • GSD</span>
+                            <h3>Thor Vom Haus</h3>
+                            <p>Pure imported bloodline, OFA certified hips and elbows, excellent temperament verification, and complete health screenings.</p>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20am%20interested%20in%20stud%20services%20for%20Thor." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Stud Card 2 -->
+                <div class="delicate-card">
+                    <div class="delicate-img-box">
+                        <img src="https://images.unsplash.com/photo-1533738363-b7f9aef128ce?auto=format&fit=crop&q=80&w=600" alt="Persian Sire">
+                    </div>
+                    <div class="delicate-content">
+                        <div>
+                            <span class="delicate-meta"><i class="fa-solid fa-cat"></i> Champion Sire • Persian</span>
+                            <h3>Simba Gold</h3>
+                            <p>CFA registered champion lineage, PKD negative screening, FeLV/FIV cleared, producing exceptional show-quality litters.</p>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20am%20interested%20in%20stud%20services%20for%20Simba." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Stud Card 3 -->
+                <div class="delicate-card">
+                    <div class="delicate-img-box">
+                        <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?auto=format&fit=crop&q=80&w=600" alt="Golden Retriever Sire">
+                    </div>
+                    <div class="delicate-content">
+                        <div>
+                            <span class="delicate-meta"><i class="fa-solid fa-shield-dog"></i> Certified Sire • Golden</span>
+                            <h3>Apollo Sun</h3>
+                            <p>Renowned for striking golden coats, gentle disposition, and clear genetic panel testing for optimal puppy health.</p>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20am%20interested%20in%20stud%20services%20for%20Apollo." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                    </div>
+                </div>
+                <!-- Stud Card 4 -->
+                <div class="delicate-card">
+                    <div class="delicate-img-box">
+                        <img src="https://images.unsplash.com/photo-1574158622682-e40e69881006?auto=format&fit=crop&q=80&w=600" alt="British Shorthair Sire">
+                    </div>
+                    <div class="delicate-content">
+                        <div>
+                            <span class="delicate-meta"><i class="fa-solid fa-cat"></i> Champion Sire • British Shorthair</span>
+                            <h3>Lord Sterling</h3>
+                            <p>Stunning blue coat, heavy bone structure, calm demeanor, and fully verified blood testing records.</p>
+                        </div>
+                        <a href="https://wa.me/923330483192?text=Hello,%20I%20am%20interested%20in%20stud%20services%20for%20Lord%20Sterling." target="_blank" class="btn btn-primary" style="width: 100%; justify-content: center; font-size: 0.8rem; padding: 9px;"><i class="fa-brands fa-whatsapp"></i> Inquire via WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PATIENT GALLERY -->
+    <section id="gallery" style="background: rgba(79, 70, 229, 0.02); border-top: 1px solid var(--border-light); border-bottom: 1px solid var(--border-light);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Patient Gallery</span>
+                <h2>Happy Visitors & Successful Recoveries</h2>
+                <p>A look into our state-of-the-art clinic workflow and thriving animal family.</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1548767797-d8c844163c4c?auto=format&fit=crop&q=80&w=600" alt="Patient 1">
+                    </div>
+                    <div class="gallery-details">
+                        <h4>Bruno</h4>
+                        <p>Successful Orthopedic Follow-up</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?auto=format&fit=crop&q=80&w=600" alt="Patient 2">
+                    </div>
+                    <div class="gallery-details">
+                        <h4>Milo</h4>
+                        <p>Routine Immunization Screening</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?auto=format&fit=crop&q=80&w=600" alt="Patient 3">
+                    </div>
+                    <div class="gallery-details">
+                        <h4>Chloe</h4>
+                        <p>Post-Operative Recovery Check</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1561948955-570b270e7c36?auto=format&fit=crop&q=80&w=600" alt="Patient 4">
+                    </div>
+                    <div class="gallery-details">
+                        <h4>Leo</h4>
+                        <p>Dental Scaling Procedure</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Testimonials</span>
+                <h2>Trusted by Local Pet Parents</h2>
+                <p>Read what our valued community members say about our clinic and boarding service quality.</p>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"The absolute best veterinary care and pet shop in Peshawar. Professional team, accurate diagnoses, and ordering pet food straight via WhatsApp makes life so easy."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <h4>Dr. Ayesha Khan</h4>
+                        <span>Pet Parent</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"Left my cat for boarding during an out-of-city trip. Received daily photo updates and complete peace of mind. Truly professional establishment."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <h4>Usman Afridi</h4>
+                        <span>Boarding Client</span>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div>
+                        <div class="review-stars">
+                            <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                        </div>
+                        <p>"Responsive emergency support when my dog fell ill unexpectedly. Fast diagnostics and dedicated medical treatment."</p>
+                    </div>
+                    <div class="reviewer-info">
+                        <h4>Bilal Ahmed</h4>
+                        <span>Emergency Client</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOOK APPOINTMENT & CONTACT FORM (Hotline Removed) -->
+    <section id="contact" style="background: rgba(79, 70, 229, 0.02); border-top: 1px solid var(--border-light);">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Get In Touch</span>
+                <h2>Book an Appointment or Visit Us</h2>
+                <p>Reach out for professional health consultations, shop product orders, or general inquiries.</p>
+            </div>
+            <div class="contact-grid">
+                <div class="contact-left-col">
+                    <div class="address-line-card">
+                        <div class="address-icon-box">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <p>University Town, Peshawar, Khyber Pakhtunkhwa, Pakistan</p>
+                    </div>
+                    <div class="map-box">
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.7176161875!2d71.4753!3d34.0151!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sMzTCsDAwJzU0LjQiTiA3McKwMjguMzEiRQ!5e0!3m2!1sen!2s!4v1620000000000!5m2!1sen!2s" allowfullscreen="" loading="lazy"></iframe>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <h3>Schedule Appointment</h3>
+                    <form id="appointmentForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <input type="text" id="clientName" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <input type="tel" id="clientPhone" placeholder="Phone Number" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <select id="serviceSelect" required>
+                                    <option value="" disabled selected>Select Service / Shop</option>
+                                    <option value="General Checkup">General Checkup</option>
+                                    <option value="Vaccination">Vaccination</option>
+                                    <option value="Spaying & Surgery">Spaying & Surgery</option>
+                                    <option value="Dental Care">Dental Care</option>
+                                    <option value="Boarding">Pet Boarding</option>
+                                    <option value="Stud Service">Stud Service</option>
+                                    <option value="Pet Shop Order">Pet Shop Order / Inquiry</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <input type="date" id="appointmentDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <textarea id="clientMessage" placeholder="Describe symptoms, pet details, or product list..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; padding: 11px;"><i class="fa-brands fa-whatsapp"></i> Send Booking via WhatsApp</button>
+                        <p class="form-disclaimer">Submitting will open WhatsApp pre-filled with your details.</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ULTRA-SLIM FOOTER -->
+    <footer>
+        <div class="container footer-flex">
+            <div class="footer-left">
+                <p>&copy; 2026 Peshawar Vet Care, Boarding & Pet Shop. All rights reserved.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-socials">
+                    <a href="https://facebook.com" target="_blank" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://instagram.com" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="https://whatsapp.com" target="_blank" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCROLL TO TOP BUTTON -->
+    <button id="scrollTopBtn" aria-label="Scroll to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+    <!-- JAVASCRIPT FUNCTIONALITY -->
+    <script>
+        // Theme Toggle Functionality
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const bodyElement = document.body;
+        
+        themeToggleBtn.addEventListener('click', () => {
+            bodyElement.classList.toggle('dark-mode');
+            const icon = themeToggleBtn.querySelector('i');
+            if (bodyElement.classList.contains('dark-mode')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.querySelector('.nav-links');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            const icon = menuBtn.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-xmark');
+            } else {
+                icon.classList.remove('fa-xmark');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Close mobile menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuBtn.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        // Scroll to Top Button Visibility & Action
+        const scrollTopBtn = document.getElementById('scrollTopBtn');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // WhatsApp Form Integration
+        const appointmentForm = document.getElementById('appointmentForm');
+        if (appointmentForm) {
+            appointmentForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const name = document.getElementById('clientName').value;
+                const phone = document.getElementById('clientPhone').value;
+                const service = document.getElementById('serviceSelect').value;
+                const date = document.getElementById('appointmentDate').value;
+                const message = document.getElementById('clientMessage').value;
+
+                const whatsappUrl = `https://wa.me/923330483192?text=` +
+                    `*New Request / Booking*%0A` +
+                    `----------------------------------%0A` +
+                    `*Name:* ${encodeURIComponent(name)}%0A` +
+                    `*Phone:* ${encodeURIComponent(phone)}%0A` +
+                    `*Service/Shop:* ${encodeURIComponent(service)}%0A` +
+                    `*Preferred Date:* ${encodeURIComponent(date)}%0A` +
+                    `*Notes:* ${encodeURIComponent(message)}`;
+
+                window.open(whatsappUrl, '_blank');
+            });
+        }
+    </script>
+</body>
+</html>
